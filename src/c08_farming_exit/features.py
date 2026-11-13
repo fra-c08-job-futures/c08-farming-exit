@@ -265,7 +265,7 @@ SOCIAL_EMBEDDEDNESS_2023 = {
 
 FOOD_INSECURITY_2023 = {
     "interview__key":       ("interview_key",                    "object",      None, None),
-    "food_sufficent":       ("sufficent_food_number_of_month",   "float64",     None, None),
+    "food_sufficent2":      ("sufficent_food_number_of_month",   "float64",     None, None), #food from own production and bought!
     #TODO: During the Last 12 Months, Was There a Time When, Because of Lack of Money or Ot... available!
 }
 
