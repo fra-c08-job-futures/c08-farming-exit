@@ -4,6 +4,37 @@
 # DATA CLEANING MAPPINGS
 # ============================================================
 
+ 
+survey_respondent_columns = [
+    "respondant_head_or_representative",
+    "respondant_representative_relation_to_head",
+    "relation_to_head",
+    "female",
+]
+survey_respondent = [
+    ("Head of the household",      None,                    "Self/Head",             0),
+    ("Head of the household",      None,                    "Self/Head",             1),
+    ("Representative of the head", "Spouse",                "Wife/Husband",          0),
+    ("Representative of the head", "Spouse",                "Wife/Husband",          1),
+    ("Representative of the head", "Daughter",              "Child/Adopted Child",   1),
+    ("Representative of the head", "Son",                   "Child/Adopted Child",   0),
+    ("Representative of the head", "Sister",                "Sister/Brother",        1),
+    ("Representative of the head", "Brother",               "Sister/Brother",        0),
+    ("Representative of the head", "Mother",                "Mother/Father",         1),
+    ("Representative of the head", "Father",                "Mother/Father",         0),
+    ("Representative of the head", "Grandmother",           "Grandfather/Mother",    1),
+    ("Representative of the head", "Granddaughter",         "Grandchild",            1),
+    ("Representative of the head", "Grandson",              "Grandchild",            0),
+    ("Representative of the head", "Niece",                 "Niece/Nephew",          1),
+    ("Representative of the head", "Nephew",                "Niece/Nephew",          0),
+    ("Representative of the head", "Daughter-in-law",       "Son/Daughter-In-Law",   1),
+    ("Representative of the head", "Sister-in-law",         "Brother/Sister-In-Law", 1),
+    ("Representative of the head", "Other female relative", "Other Relative",        1),
+    ("Representative of the head", "Other male relative",   "Other Relative",        0),
+    ("Representative of the head", "Other female member",   "Other Non-Relative",    1),
+    ("Representative of the head", "Other male member",     "Other Non-Relative",    0),
+]
+
 gender = {
     'Female':   1,
     'Male':     0,

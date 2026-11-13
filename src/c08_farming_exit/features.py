@@ -261,11 +261,14 @@ SOCIAL_EMBEDDEDNESS_2023 = {
     "as_loc12_in":      ("I_am_optimistic_about_my_future",              "object",  None, mappings.agreement),  #positive 
     "as_loc13_in":      ("I_am_optimistic_about_my_familys_future",      "object",  None, mappings.agreement),  #positive 
     "exp_ev1_01":       ("worry_about_job_loss_or_economic_livelihood",  "object",  None, mappings.worries),    #negative 
+    "exp_ev1_05":       ("worry_about_food_insecurity",                  "object",  None, mappings.worries),    #negative 
+
 }
 
 FOOD_INSECURITY_2023 = {
-    "interview__key":       ("interview_key",                    "object",      None, None),
-    "food_sufficent2":      ("sufficent_food_number_of_month",   "float64",     None, None), #food from own production and bought!
+    "interview__key":       ("interview_key",                                              "object",      None, None),
+    "food_sufficent":       ("sufficent_food_number_of_month_own_production",              "float64",     None, None), 
+    "food_sufficent2":      ("sufficent_food_number_of_month_own_production_and_bought",   "float64",     None, None), 
     #TODO: During the Last 12 Months, Was There a Time When, Because of Lack of Money or Ot... available!
 }
 
