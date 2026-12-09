@@ -534,10 +534,20 @@ decision_code = {
 # FEATURE ENGINEERING MAPPINGS
 # ============================================================
 
+#unclear the date of exchange rate
 usd_exchange_rates = {
     "Botswana": 0.073,    # BWP -> USD
     "Kenya": 0.0077,      # KES -> USD
     "Namibia": 0.061,     # NAD -> USD
     "Tanzania": 0.00038,  # TZS -> USD
     "Zambia": 0.053,      # ZMW -> USD
+}
+
+#2023 PPP rates from https://data.worldbank.org/indicator/PA.NUS.PPP?year=2023
+local_currency_units_per_ppp_usd = {
+    "Botswana": 5.06,
+    "Kenya": 42.97,
+    "Namibia": 6.93,
+    "Tanzania": 725.25,
+    "Zambia": 6.59,
 }

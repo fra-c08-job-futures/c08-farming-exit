@@ -586,52 +586,41 @@ def create_time_allocation_features(df):
 
     return df
 
-def create_decision_making_features(df, country):
+def create_decision_making_features(df):
     """
-    Creates decision making features by identifying who takes what specific household decision.
-    In addition, the main hh decision maker is identified.
+    Creates decision making features. Only the first decision maker is of relevance.
+    We only look at one respondents answers.
+    In addition, a decision score is calculated.
     This function is a wrapper around `make_pivot_table()`.
 
     Parameters
     ----------
     df : pd.DataFrame
-    country: str
-        used to create personal_id.
 
     Returns
     -------
     pd.DataFrame
     """
-    #Overwrite decision_maker_1 and decision_maker_2 with personal_id, but only where not NaN
-    df["decision_maker_1"] = df["decision_maker_1"].where(
-        df["decision_maker_1"].isna(),
-        country + "_" + df["interview_key"].astype(str) + "_" + df["decision_maker_1"].astype("Int64").astype(str)
-    )
-    df["decision_maker_2"] = df["decision_maker_2"].where(
-        df["decision_maker_2"].isna(),
-        country + "_" + df["interview_key"].astype(str) + "_" + df["decision_maker_2"].astype("Int64").astype(str)
-    )
+    #Select only the first respondents answers (we ignore that respondents may disagree)
+    df["members_id"] = df["members_id"].astype(int)
+    df = df[df["members_id"] == df.groupby("interview_key")["members_id"].transform("min")].copy()
+    df["members_id"] = df["members_id"].astype(object)
 
-    #Pivot table
+    #Select columns of interest - only first decision maker is relevant
+    df = df[["interview_key", "decision_maker_1", "decision_type"]]
+    #Rename decision_maker_1 to be members_id
+    df = df.rename(columns={"decision_maker_1": "members_id"})
+
+    #Pivot table: 1 if this person is first decision maker for this decision, else 0
     df = make_pivot_table(df, 
                           index=['interview_key', 'members_id'], 
-                          category_columns="decision_type", 
-                          aggfunc="first", 
-                          values=["decision_maker_1", "decision_maker_2"])
-    df.columns = (
-            df.columns.str.replace(r"decision_type_\('", "", regex=True)
-            .str.replace("', '", "_", regex=False)
-            .str.replace(r"'\)", "", regex=True)
-    )
+                          category_columns="decision_type")
 
-    # Identify main decision maker
-    decision_cols = [
-        col for col in df.columns 
-        if col.startswith("decision_maker_1_") or col.startswith("decision_maker_2_")
-    ]
-    df["main_decision_maker"] = df[decision_cols].mode(axis=1)[0]
+    #Decision score: number of decisions this person takes as first decision maker
+    df["decision_score"] = df.filter(like="decision_type_").sum(axis=1)
 
     return df
+
 
 # ============================================================
 # EDA STUFF

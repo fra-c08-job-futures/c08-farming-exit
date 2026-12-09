@@ -179,3 +179,47 @@ def convert_currency(df, columns, country_col, rates):
         df[col] = df[col] * rate_series
 
     return df
+
+def convert_to_ppp(
+    df: pd.DataFrame,
+    columns: list[str],
+    country_col: str,
+    lcu_per_ppp: dict[str, float],
+    suffix: str = "_ppp",
+    drop_original: bool = False,
+) -> pd.DataFrame:
+    """
+    Convert local-currency columns directly into PPP-adjusted equivalents
+    by dividing by local currency units per 1 PPP dollar.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+    columns : list[str]
+        Names of the local-currency columns to convert.
+    country_col : str
+        Column name containing country names.
+    lcu_per_ppp : dict[str, float]
+        Mapping from country to local currency units per 1 PPP dollar.
+    suffix : str, default "_ppp"
+        Suffix appended to each converted column name.
+    drop_original : bool, default False
+        If True, remove the original local-currency columns after conversion.
+
+    Returns
+    -------
+    pd.DataFrame
+        Copy of ``df`` with new PPP-adjusted columns added.
+    """
+    df = df.copy()
+
+    # Map country directly to local currency units per 1 PPP dollar
+    ppp_factor_series = df[country_col].map(lcu_per_ppp)
+
+    for col in columns:
+        df[f"{col}{suffix}"] = df[col] / ppp_factor_series
+
+    if drop_original:
+        df = df.drop(columns=columns)
+
+    return df
