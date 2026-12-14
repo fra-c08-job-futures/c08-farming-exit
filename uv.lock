@@ -166,6 +166,7 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "setuptools" },
     { name = "shap" },
+    { name = "stepmix" },
     { name = "sweetviz" },
     { name = "xgboost" },
     { name = "ydata-profiling" },
@@ -185,6 +186,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.9.0" },
     { name = "setuptools", specifier = ">=70,<81" },
     { name = "shap", specifier = ">=0.52.0" },
+    { name = "stepmix", specifier = ">=3.0.0" },
     { name = "sweetviz", specifier = ">=2.3.3" },
     { name = "xgboost", specifier = ">=3.4.0" },
     { name = "ydata-profiling", specifier = ">=4.12.2" },
@@ -2108,6 +2110,22 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/10/b9/fd41f1f6af13a1a1212a06bb377b17762feaa6d656947bf666f76300fc05/statsmodels-0.14.6-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:730f3297b26749b216a06e4327fe0be59b8d05f7d594fb6caff4287b69654589", size = 10324155, upload-time = "2025-12-05T23:12:01.805Z" },
     { url = "https://files.pythonhosted.org/packages/ee/0f/a6900e220abd2c69cd0a07e3ad26c71984be6061415a60e0f17b152ecf08/statsmodels-0.14.6-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:f1c08befa85e93acc992b72a390ddb7bd876190f1360e61d10cf43833463bc9c", size = 10349765, upload-time = "2025-12-05T23:12:18.018Z" },
     { url = "https://files.pythonhosted.org/packages/98/08/b79f0c614f38e566eebbdcff90c0bcacf3c6ba7a5bbb12183c09c29ca400/statsmodels-0.14.6-cp313-cp313-win_amd64.whl", hash = "sha256:8021271a79f35b842c02a1794465a651a9d06ec2080f76ebc3b7adce77d08233", size = 9540043, upload-time = "2025-12-05T23:12:33.887Z" },
+]
+
+[[package]]
+name = "stepmix"
+version = "3.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "pandas" },
+    { name = "scikit-learn" },
+    { name = "scipy" },
+    { name = "tqdm" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/69/03/5b5dc796be94d0ec2cb8d420a2ff0f4f0fcd748d1bc408265b20ddd66fd9/stepmix-3.0.0.tar.gz", hash = "sha256:11f878e97d7b00403b75da6539963f5cb67aff5a8eb903c2ae61319367da3398", size = 61656, upload-time = "2026-05-04T15:15:31.644Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/32/5e/1cadb823d7a96cd393a52011f3d749d1ba88ffa64224ad07cc804b6582c9/stepmix-3.0.0-py3-none-any.whl", hash = "sha256:5b44579d3238d70ef516c354a2cd71a4d4d0362f3931d833f87c82b1e9eb969c", size = 44543, upload-time = "2026-05-04T15:15:30.537Z" },
 ]
 
 [[package]]
