@@ -551,3 +551,23 @@ local_currency_units_per_ppp_usd = {
     "Tanzania": 725.25,
     "Zambia": 6.59,
 }
+
+# ============================================================
+# CLUSTER NAMES (post-clustering analysis)
+# ============================================================
+
+hh_cluster_names = {
+    0: "mixed",
+    1: "input_intensive_crop_farmers",
+    2: "off_farm_workers",
+    3: "pastoralists",
+    4: "subsistence_farmers",
+}
+
+ind_cluster_names = {
+    0: "farm_to_business_hustlers",  # mainly female
+    1: "young_dependents",           # mainly female
+    2: "patriarchal_heads",          # fully male
+    3: "salaried_professionals",     # mainly male
+    4: "casual_day_laborers",        # mainly male
+}
